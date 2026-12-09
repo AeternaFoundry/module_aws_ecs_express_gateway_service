@@ -37,6 +37,10 @@ Optional:
         - auto_scaling_target_value (optional)
         - max_task_count (optional)
         - min_task_count (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -81,6 +85,11 @@ EOT
       max_task_count            = optional(number)
       min_task_count            = optional(number)
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 

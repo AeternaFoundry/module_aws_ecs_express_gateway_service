@@ -66,5 +66,14 @@ resource "aws_ecs_express_gateway_service" "ecs_express_gateway_services" {
       min_task_count            = scaling_target.value.min_task_count
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
